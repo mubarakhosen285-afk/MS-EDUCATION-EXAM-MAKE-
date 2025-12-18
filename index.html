@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+<title>MS EDUCATION TEACHING SENTER - প্রশ্নপত্র প্রস্তুতকারক</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+
+<script type="text/javascript" id="MathJax-script" async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+
+<script>
+    var MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        chtml: {
+            scale: 1.05 
+        }
+    };
+</script>
+
+<style>
+/* -------------------- ⭐ স্প্ল্যাশ স্ক্রিন স্টাইল ⭐ -------------------- */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0d47a1 0%, #1e88e5 100%); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    color: white;
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+}
+.splash-logo {
+    font-family: 'Baloo Da 2', sans-serif; 
+    font-size: 40px;
+    font-weight: 800;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    animation: pulseGlow 1.5s infinite alternate; 
+}
+.splash-subtitle {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+@keyframes pulseGlow {
+    from {
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3);
+        transform: scale(1);
+    }
+    to {
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.5);
+        transform: scale(1.05);
+    }
+}
+.hidden { opacity: 0; pointer-events: none; }
+/* -------------------- স্প্ল্যাশ স্ক্রিন স্টাইল শেষ -------------------- */
+
+
+/* -------------------- থিম এবং অ্যাপ স্টাইল (অপরিবর্তিত) -------------------- */
+:root {
+    --primary-color: #0d47a1; 
+    --secondary-color: #ffb300; 
+    --danger-color: #d32f2f; 
+    --success-color: #4caf50; 
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #212121;
+}
+body { 
+    font-family: 'Baloo Da 2', sans-serif; 
+    background: var(--bg-color); 
+    margin:0; 
+    padding:0; 
+    display:flex; 
+    justify-content:center; 
+    color: var(--text-color);
+}
+#app { 
+    background: var(--card-bg); 
+    padding: 20px; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    width:100%; 
+    max-width: 850px; 
+    margin-top:20px; 
+    margin-bottom: 20px;
+    border-top: 5px solid var(--primary-color); 
+}
+h2 { 
+    text-align:center; 
+    color: var(--primary-color); 
+    margin-bottom:15px; 
+    border-bottom: 3px solid var(--secondary-color); 
+    padding-bottom: 10px; 
+    font-size: 28px; 
+    font-weight: 800;
+}
+.control-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+.control-row > div {
+    flex: 1;
+}
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+input[type="text"], input[type="number"], select, textarea{
+    width:100%; 
+    padding:10px; 
+    border-radius:8px; 
+    border:1px solid #ccc; 
+    font-size:16px; 
+    box-sizing: border-box;
+    font-family: 'Baloo Da 2', sans-serif; 
+}
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin: 5px;
+}
+.save-load-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.question-container {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.question-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 5px;
+}
+.question-header-bar label {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.header-actions {
+    display: flex;
+    gap: 5px;
+}
+.utility-btn {
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    margin: 0;
+}
+.drawing-btn { background: #673ab7; }
+.preview-btn { background: #00bcd4; }
+.remove-btn { background: var(--danger-color); }
+
+/* MCQ বিন্যাস */
+.mcq-option {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+.mcq-label {
+    width: 25px;
+    flex-shrink: 0;
+    font-weight: bold;
+    color: var(--danger-color);
+}
+.mcq-text {
+    flex-grow: 1;
+    margin: 0;
+}
+.mcq-option input[type="radio"] {
+    width: auto;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+/* -------------------- ড্রয়িং মডাল স্টাইল -------------------- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 10000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.4); 
+}
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 5% auto; 
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%; 
+    max-width: 700px;
+    border-radius: 10px;
+    position: relative;
+}
+.modal-content h3 {
+    text-align: center;
+    color: var(--primary-color);
+}
+.modal-content .close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+#canvas-container {
+    border: 2px solid #0d47a1;
+    border-radius: 8px;
+    margin: 10px 0;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    background: #fff;
+    overflow: hidden;
+    width: 100%;
+}
+.canvas-controls {
+    margin-bottom: 10px;
+}
+.control-group-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 5px;
+}
+.text-input-group {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+.text-input-group input {
+    flex-grow: 1;
+}
+/* -------------------- ড্রয়িং মডাল স্টাইল শেষ -------------------- */
+
+/* -------------------- ⭐ প্রিন্ট মোডের জন্য একক কলাম বোর্ড স্টাইল ⭐ -------------------- */
+
+.print-container {
+    padding: 10mm 15mm; /* A4 মার্জিন */
+    margin: 0 auto;
+    max-width: 800px; 
+    box-sizing: border-box;
+    /* ডাবল কলাম স্টাইল সম্পূর্ণরূপে সরানো হয়েছে */
+    columns: 1 !important; 
+    -webkit-columns: 1 !important;
+    -moz-columns: 1 !important;
+    column-gap: normal !important; 
+    column-rule: none !important; 
+    position: relative;
+}
+
+/* ফিক্সড: প্রশ্নপত্রের তথ্য */
+.print-header-section {
+    width: 100%; 
+    margin-bottom: 15px; 
+    page-break-after: avoid; 
+}
+
+
+/* হেডার বিন্যাস - বিষয়, শ্রেণী, সময় */
+.header-meta {
+    display: flex;
+    justify-content: space-between; 
+    font-size: 11pt;
+    font-weight: 600;
+    margin-top: 10px;
+}
+.header-meta span {
+    flex-basis: 33%; 
+    text-align: center;
+}
+.header-meta span:first-child {
+    text-align: left; 
+}
+.header-meta span:last-child {
+    text-align: right; 
+}
+
+
+/* পরীক্ষার্থীর তথ্য */
+.examinee-info {
+    text-align: left; 
+    margin-top: 5px; 
+    border-top: 1px solid #000; 
+    padding-top: 8px; 
+    font-size: 12pt;
+    font-weight: 400;
+    margin-bottom: 10px; 
+    line-height: 1.5;
+}
+
+/* ⭐ মূল প্রশ্ন কন্টেইনার - ফিক্সড একক কলাম সিরিয়াল */
+.question-container-print {
+    border: none;
+    padding: 5px 0;
+    margin-bottom: 10px;
+    /* নিশ্চিত করা হয়েছে যে একটি প্রশ্ন যেন না ভাঙে */
+    page-break-inside: avoid !important; 
+    -webkit-column-break-inside: avoid !important;
+    break-inside: avoid-column !important; 
+    box-shadow: none;
+    font-size: 11pt; 
+    display: block; 
+    width: 100%;
+}
+
+/* প্রশ্ন নম্বর এবং টেক্সট অ্যালাইনমেন্ট */
+.question-text-wrapper {
+    display: flex;
+    align-items: baseline; 
+    margin-bottom: 3px; 
+    width: 100%;
+}
+.question-number {
+    font-size: 12pt; 
+    font-weight: 700; 
+    color: #212121;
+    width: 25px; /* সিরিয়াল নম্বর এর জন্য ফিক্সড উইডথ */
+    flex-shrink: 0;
+    padding-right: 5px;
+    text-align: right;
+    padding-top: 0;
+}
+.question-text {
+    flex-grow: 1;
+    font-size: 11pt; 
+    font-weight: 400;
+    line-height: 1.5; 
+    padding: 0; 
+    display: inline; 
+}
+.question-text p {
+    margin: 0;
+    display: inline; 
+}
+
+.question-image-container {
+    padding-left: 30px; 
+    margin-top: 3px;
+    margin-bottom: 5px;
+}
+.question-image-container img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ccc;
+    padding: 3px;
+    border-radius: 3px;
+}
+
+/* MCQ অপশন ফিক্স - বৃত্তের মধ্যে অক্ষর */
+.mcq-print-options {
+    display: block; 
+    columns: 2; /* MCQ অপশনগুলি ২ কলামে থাকবে */
+    -webkit-columns: 2;
+    -moz-columns: 2;
+    column-gap: 20px; 
+    margin-top: 5px;
+    padding-left: 30px; 
+    list-style: none; 
+    padding-right: 0;
+    font-size: 11pt;
+}
+.mcq-option-print {
+    padding: 2px 0;
+    break-inside: avoid-column; /* অপশন যেন না ভাঙে */
+    font-weight: 400;
+    line-height: 1.4;
+    text-indent: 0; 
+    padding-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px; 
+}
+.mcq-circle-print {
+    width: 15px;
+    height: 15px;
+    background-color: #000;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 9pt; 
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.mcq-text-print {
+    flex-grow: 1;
+}
+
+/* -------------------- প্রিন্ট মিডিয়া ক্যোয়ারি (চূড়ান্ত ফিক্স) -------------------- */
+@media print {
+    body { font-size: 11pt; color: #000; background: none; }
+    
+    /* অবাঞ্ছিত উপাদান লুকানো */
+    #app, .print-button-container, #diagramModal, #controls, #questionListModal, #addQuestionBtn { display: none !important; }
+
+    .print-container { 
+        padding: 0 5mm; 
+        max-width: none; 
+        width: 100%;
+        /* ⭐ একক কলাম নিশ্চিত করা হয়েছে */
+        columns: 1 !important; 
+        -webkit-columns: 1 !important;
+        -moz-columns: 1 !important;
+        column-gap: normal !important; 
+        column-rule: none !important; 
+    }
+    
+    /* প্রশ্নপত্রের তথ্য */
+    .print-header-section {
+        -webkit-column-span: all;
+        column-span: all;
+        width: 100%; 
+    }
+    
+    /* ⭐ চূড়ান্ত কলাম ব্রেক ফিক্স: প্রশ্ন যেন না ভাঙে */
+    .question-container-print {
+        page-break-inside: avoid !important;
+        -webkit-column-break-inside: avoid !important;
+        break-inside: avoid-column !important;
+    }
+    
+    /* MCQ অপশন কলামের মধ্যে ২ কলামে থাকবে */
+    .mcq-print-options { 
+        columns: 2 !important; 
+        -webkit-columns: 2 !important; 
+        -moz-columns: 2 !important;
+        column-gap: 20px !important;
+        padding-left: 30px !important;
+    }
+
+    mjx-container { display: inline-block !important; }
+    
+    .header-meta { display: flex !important; }
+    .header-meta span { flex-basis: 33% !important; }
+
+    /* প্রিন্টের সময় পেজের মাপ নিশ্চিতকরণ */
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+}
+</style>
+
+<script>
+    // --- গ্লোবাল ভেরিয়েবল ও উইন্ডো অনলোড ফাংশন ---
+    var canvas;
+    var currentQuestionIndexForDrawing = -1; 
+    var pathSimplifierEnabled = false; 
+
+    var mathPlaceholder = "বীজগণিত বা ফাংশন লিখতে $ (A+B)^2 $ বা $$ \\int x^2 dx $$ ব্যবহার করুন";
+    var MCQ_LABELS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ'];
+
+    var TEACHER_INFO = {
+        title: "MS EDUCATION TEACHING SENTER", 
+        teacher: "শিক্ষক: মোবারাক হোসেন",
+        storageKey: 'ms_education_question_paper_data'
+    };
+
+    window.onload = function() {
+        // ⭐ স্প্ল্যাশ স্ক্রিন দেখাও এবং ২ সেকেন্ড পর হাইড করো
+        var splash = document.getElementById('splash-screen');
+        if (splash) {
+            setTimeout(function() {
+                splash.style.opacity = '0';
+                setTimeout(function() {
+                    splash.style.display = 'none';
+                    var app = document.getElementById('app');
+                    if(app) app.classList.remove('hidden'); 
+                    
+                    // ⭐ অ্যাপ লোড
+                    document.getElementById('appTitle').innerText = TEACHER_INFO.title;
+                    document.getElementById('teacherDisplay').innerText = TEACHER_INFO.teacher;
+                    loadQuestionPaper();
+                }, 500); 
+            }, 2000); 
+        }
+    };
+    
+    // -----------------------------------------------------------
+    // সেভ/লোড ফাংশনালিটি (অপরিবর্তিত)
+    // -----------------------------------------------------------
+    function saveQuestionPaper() { 
+        var data = {
+            metadata: {
+                examTitle: document.getElementById('examTitle').value,
+                examSubject: document.getElementById('examSubject').value,
+                examClass: document.getElementById('examClass').value,
+                examTime: document.getElementById('examTime').value,
+            },
+            questions: []
+        };
+
+        document.querySelectorAll('.question-container').forEach(function(cont) {
+            var qData = {};
+            qData.text = cont.querySelector('.qText').value;
+            qData.imageURL = cont.querySelector('.qImageURL').value;
+            qData.mcqOptions = [];
+            
+            cont.querySelectorAll('.mcq-option').forEach(function(optionDiv) {
+                var label = optionDiv.getAttribute('data-option-label');
+                var text = optionDiv.querySelector('.mcq-text').value;
+                var isCorrect = optionDiv.querySelector('input[type="radio"]').checked;
+                qData.mcqOptions.push({ label: label, text: text, isCorrect: isCorrect });
+            });
+            data.questions.push(qData);
+        });
+
+        try {
+            localStorage.setItem(TEACHER_INFO.storageKey, JSON.stringify(data));
+            alert("✅ প্রশ্নপত্র সফলভাবে সেভ করা হয়েছে।");
+        } catch (e) {
+            alert("❌ সেভ করা ব্যর্থ।");
+            console.error(e);
+        }
+    }
+
+    function loadQuestionPaper() { 
+        try {
+            var savedData = localStorage.getItem(TEACHER_INFO.storageKey);
+            if (!savedData) {
+                addQuestion(); 
+                return;
+            }
+
+            var data = JSON.parse(savedData);
+            
+            if (data.metadata) {
+                document.getElementById('examTitle').value = data.metadata.examTitle || '';
+                document.getElementById('examSubject').value = data.metadata.examSubject || '';
+                document.getElementById('examClass').value = data.metadata.examClass || '';
+                document.getElementById('examTime').value = data.metadata.examTime || '';
+            }
+            
+            var formsDiv = document.getElementById('questionForms');
+            formsDiv.innerHTML = '';
+            
+            if (data.questions && data.questions.length > 0) {
+                data.questions.forEach(function(q) {
+                    var newQContainer = addQuestion(q.text, q.imageURL, true); 
+                    var qIndex = newQContainer.getAttribute('data-q-index');
+                    var mcqContainer = newQContainer.querySelector('#mcq_options_' + qIndex);
+                    mcqContainer.innerHTML = '';
+                    q.mcqOptions.forEach(function(opt) {
+                        mcqContainer.insertAdjacentHTML('beforeend', createMCQOption(qIndex, opt.label, opt.isCorrect, opt.text));
+                    });
+                });
+                if (window.MathJax) {
+                    MathJax.typesetPromise([formsDiv]).catch(console.error);
+                }
+            } else {
+                addQuestion();
+            }
+
+        } catch (e) {
+            console.error(e);
+            addQuestion();
+        }
+    }
+    
+    // -----------------------------------------------------------
+    // প্রশ্ন যোগ / MCQ ফাংশন (অপরিবর্তিত)
+    // -----------------------------------------------------------
+
+    function addQuestion(qText, imgUrl, skipDefaultMCQ){ 
+        qText = qText || '';
+        imgUrl = imgUrl || '';
+        
+        var formsDiv = document.getElementById('questionForms');
+        if (!formsDiv) return;
+
+        var newQContainer = document.createElement('div');
+        newQContainer.classList.add('question-container');
+        
+        var qIndex = document.querySelectorAll('.question-container').length + 1;
+        newQContainer.setAttribute('data-q-index', qIndex); 
+        
+        var questionId = "q_text_" + qIndex;
+        var placeholderText = qText || "প্রশ্ন " + qIndex + " লিখুন। " + mathPlaceholder;
+
+        newQContainer.innerHTML = 
+        '<div class="question-header-bar">' +
+            '<label>প্রশ্ন ' + qIndex + ':</label>' +
+            '<div class="header-actions">' +
+                '<button type="button" class="utility-btn drawing-btn" onclick="openDiagramTool(' + qIndex + ')" title="বীজগণিত/জ্যামিতি চিত্র আঁকুন">' +
+                    '<i class="fas fa-pencil-ruler"></i> চিত্র আঁকুন' +
+                '</button>' +
+                '<button type="button" class="utility-btn preview-btn" onclick="previewQuestion(\'' + questionId + '\')" title="প্রশ্ন প্রিভিউ করুন"><i class="fas fa-eye"></i> প্রিভিউ</button>' +
+                '<button type="button" class="utility-btn remove-btn" onclick="removeQuestion(this)" title="প্রশ্ন মুছে দিন"><i class="fas fa-trash-alt"></i></button>' +
+            '</div>' +
+        '</div>' +
+        '<div class="input-group">' +
+            '<label for="' + questionId + '">প্রশ্ন:</label>' +
+            '<textarea class="qText" id="' + questionId + '" placeholder="' + placeholderText + '" rows="3">' + qText + '</textarea>' +
+            '<input type="hidden" class="qImageURL" value="' + imgUrl + '">' + 
+        '</div>' +
+        '<div class="image-preview" id="diagram_preview_' + qIndex + '">' +
+            (imgUrl ? '<img src="' + imgUrl + '" alt="Question Diagram" style="max-width: 100%; border: 1px solid #ddd; margin-top: 5px;">' +
+            '<button type="button" class="utility-btn remove-img-btn" onclick="removeQuestionImage(this)" style="background: var(--danger-color) !important; width: 100px; margin-top: 5px;"><i class="fas fa-trash-alt"></i> মুছুন</button>' : '') +
+        '</div>' +
+        '<div class="mcq-controls">' +
+            '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">' +
+                '<label style="margin-bottom: 0;"><i class="fas fa-list-ul"></i> MCQ অপশন:</label>' +
+                '<div class="mcq-btn-group">' +
+                    '<button type="button" class="utility-btn" onclick="addMCQOption(' + qIndex + ')"><i class="fas fa-plus"></i> অপশন যোগ</button>' +
+                '</div>' +
+            '</div>' +
+            '<div id="mcq_options_' + qIndex + '">' +
+                (skipDefaultMCQ ? '' : generateDefaultMCQOptions(qIndex)) +
+            '</div>' +
+        '</div>' +
+        '<div class="preview-output" id="preview_output_' + questionId + '" style="display: none;">' +
+            '<p><strong>প্রিভিউ:</strong></p>' +
+            '<div class="math-preview-output"></div>' +
+        '</div>';
+
+        formsDiv.appendChild(newQContainer);
+        
+        if (window.MathJax && !skipDefaultMCQ) {
+            MathJax.typesetPromise([newQContainer]).catch(console.error);
+        }
+        return newQContainer;
+    }
+    
+    function generateDefaultMCQOptions(qIndex) { 
+        var html = '';
+        var labels = ['ক', 'খ', 'গ', 'ঘ']; 
+        for (var i = 0; i < 4; i++) {
+            html += createMCQOption(qIndex, labels[i], i === 0, '');
+        }
+        return html;
+    }
+
+    function createMCQOption(qIndex, label, isChecked, textValue) { 
+        var optionId = "mcq_option_" + qIndex + "_" + label;
+        var checkedAttr = isChecked ? 'checked' : '';
+        textValue = textValue || '';
+        
+        return '<div class="mcq-option" data-option-label="' + label + '">' +
+                '<label class="mcq-label">' + label + '.</label>' +
+                '<input type="text" id="' + optionId + '" class="mcq-text" placeholder="অপশন ' + label + ' লিখুন" value="' + textValue + '" required>' +
+                '<input type="radio" name="correct_answer_' + qIndex + '" value="' + label + '" ' + checkedAttr + ' title="সঠিক উত্তর">' +
+                '<button type="button" class="utility-btn remove-btn" onclick="removeMCQOption(this)" title="অপশন মুছুন" style="width: 30px!important; background: #e53935!important;"><i class="fas fa-times"></i></button>' +
+            '</div>';
+    }
+
+    function addMCQOption(qIndex) { 
+        var container = document.getElementById("mcq_options_" + qIndex);
+        if (!container) return; 
+        
+        var existingOptions = container.querySelectorAll('.mcq-option');
+        var nextIndex = existingOptions.length;
+        
+        var nextLabel = MCQ_LABELS[nextIndex];
+        
+        if (!nextLabel) { 
+            alert("৬টির বেশি অপশন যোগ করা সম্ভব নয়।");
+            return;
+        }
+
+        container.insertAdjacentHTML('beforeend', createMCQOption(qIndex, nextLabel, false, ''));
+    }
+
+    function removeMCQOption(buttonElement) { 
+        var option = buttonElement.closest('.mcq-option');
+        if (!option) return;
+
+        var container = option.parentElement;
+        if (container.querySelectorAll('.mcq-option').length <= 2) {
+            alert("অন্তত দুটি অপশন রাখতে হবে।");
+            return;
+        }
+
+        var wasChecked = option.querySelector('input[type="radio"]') ? option.querySelector('input[type="radio"]').checked : false;
+        option.remove();
+        
+        var questionContainer = buttonElement.closest('.question-container');
+        if (!questionContainer) return;
+
+        var qIndex = questionContainer.getAttribute('data-q-index');
+        
+        container.querySelectorAll('.mcq-option').forEach(function(opt, index) {
+            var newLabel = MCQ_LABELS[index];
+            opt.setAttribute('data-option-label', newLabel);
+            
+            var labelElement = opt.querySelector('.mcq-label');
+            if(labelElement) labelElement.innerText = newLabel + ".";
+            
+            var textInput = opt.querySelector('.mcq-text');
+            if(textInput) textInput.id = "mcq_option_" + qIndex + "_" + newLabel;
+            
+            var radioButton = opt.querySelector('input[type="radio"]');
+            if(radioButton) {
+                radioButton.value = newLabel;
+                radioButton.name = "correct_answer_" + qIndex; 
+                if (index === 0 && (wasChecked || !container.querySelector('input[name="correct_answer_' + qIndex + '"]:checked'))) {
+                    radioButton.checked = true;
+                }
+            }
+        });
+    }
+
+    function removeQuestion(buttonElement) { 
+        var allQuestions = document.querySelectorAll('.question-container');
+        if (allQuestions.length <= 1) { 
+             alert("অন্তত একটি প্রশ্ন থাকতে হবে।");
+             return;
+        }
+
+        var container = buttonElement.closest('.question-container');
+        if (container) {
+            container.remove();
+            
+            document.querySelectorAll('.question-container').forEach(function(cont, index) {
+                var newQIndex = index + 1;
+                cont.querySelector('.question-header-bar label').innerText = "প্রশ্ন " + newQIndex + ":";
+                cont.setAttribute('data-q-index', newQIndex);
+                var qId = "q_text_" + newQIndex;
+                
+                var qTextarea = cont.querySelector('.qText');
+                if(qTextarea) qTextarea.id = qId;
+                if(qTextarea) qTextarea.placeholder = "প্রশ্ন " + newQIndex + " লিখুন। " + mathPlaceholder;
+                
+                var previewBtn = cont.querySelector('.preview-btn');
+                if(previewBtn) previewBtn.setAttribute('onclick', "previewQuestion('" + qId + "')");
+                
+                var drawingBtn = cont.querySelector('.drawing-btn');
+                if(drawingBtn) drawingBtn.setAttribute('onclick', "openDiagramTool(" + newQIndex + ")");
+                
+                var mcqContainer = cont.querySelector('[id^="mcq_options_"]');
+                if (mcqContainer) {
+                    mcqContainer.id = "mcq_options_" + newQIndex;
+                    var mcqAddBtn = cont.querySelector('.mcq-btn-group button');
+                    if(mcqAddBtn) mcqAddBtn.setAttribute('onclick', "addMCQOption(" + newQIndex + ")");
+                }
+
+                cont.querySelectorAll('input[type="radio"]').forEach(function(radio) {
+                    radio.name = "correct_answer_" + newQIndex;
+                });
+            });
+        }
+    }
+    
+    function previewQuestion(inputId) { 
+        var inputElement = document.getElementById(inputId);
+        if (!inputElement) return; 
+
+        var previewDiv = document.getElementById("preview_output_" + inputId);
+        if (!previewDiv) return;
+
+        var mathPreviewDiv = previewDiv.querySelector('.math-preview-output');
+        if (!mathPreviewDiv) return;
+        
+        var qIndex = inputId.split('_').pop();
+        var questionText = inputElement.value;
+        
+        if (questionText.trim() === '') {
+            previewDiv.style.display = 'none';
+            return;
+        }
+
+        var mcqOptionsHTML = '';
+        var optionsContainer = document.getElementById("mcq_options_" + qIndex);
+        if (optionsContainer) {
+             optionsContainer.querySelectorAll('.mcq-option').forEach(function(optionDiv) {
+                var label = optionDiv.getAttribute('data-option-label');
+                var textInput = optionDiv.querySelector('.mcq-text');
+                var optionValue = textInput ? textInput.value : '';
+                
+                mcqOptionsHTML += '<span style="margin-right: 20px; display: inline-block;"><strong>' + label + '.</strong> ' + optionValue + '</span>';
+            });
+        }
+
+        mathPreviewDiv.innerHTML = questionText + (mcqOptionsHTML ? '<div class="preview-mcq-options" style="margin-top: 10px; padding-left: 20px;">' + mcqOptionsHTML + '</div>' : '');
+
+        if (window.MathJax) {
+            MathJax.typesetPromise([mathPreviewDiv]).then(function() {
+                previewDiv.style.display = 'block';
+            }).catch(function(err) {
+                console.error("MathJax rendering failed:", err);
+                previewDiv.style.display = 'block';
+                mathPreviewDiv.innerHTML = '<p style="color: var(--danger-color);">Error: MathJax রেন্ডারিং ব্যর্থ</p>';
+            });
+        }
+    }
+
+    // --- ড্রয়িং টুল ফাংশনস (অপরিবর্তিত) ---
+    function openDiagramTool(qIndex) { 
+        currentQuestionIndexForDrawing = qIndex;
+        document.getElementById('diagramModal').style.display = 'block';
+        initCanvas();
+    }
+    function closeDiagramModal() { 
+        document.getElementById('diagramModal').style.display = 'none';
+        currentQuestionIndexForDrawing = -1;
+    }
+    function initCanvas() { 
+        var canvasContainer = document.getElementById('canvas-container');
+        if (!canvasContainer) return;
+
+        var containerWidth = canvasContainer.offsetWidth;
+        var canvasSize = Math.min(containerWidth, 600); 
+
+        if (canvas) {
+            canvas.dispose(); 
+        }
+
+        var initialWidth = canvasSize;
+        var initialHeight = canvasSize * 0.75;
+
+        var canvasElement = document.createElement('canvas');
+        canvasElement.id = 'diagramCanvas';
+        canvasContainer.innerHTML = '';
+        canvasContainer.appendChild(canvasElement);
+
+        canvas = new fabric.Canvas('diagramCanvas', {
+            isDrawingMode: true,
+            width: initialWidth,
+            height: initialHeight, 
+            backgroundColor: '#fff'
+        });
+        
+        // সমস্ত কন্ট্রোল সেটআপ
+        var colorPicker = document.getElementById('colorPicker');
+        if(colorPicker) colorPicker.onchange = function(e) {
+            if(canvas.freeDrawingBrush) canvas.freeDrawingBrush.color = e.target.value;
+        };
+        var brushSize = document.getElementById('brushSize');
+        if(brushSize) brushSize.onchange = function(e) {
+            if(canvas.freeDrawingBrush) canvas.freeDrawingBrush.width = parseInt(e.target.value, 10);
+        };
+        var drawingModeCheckbox = document.getElementById('drawingMode');
+        if(drawingModeCheckbox) drawingModeCheckbox.onchange = function(e) {
+            canvas.isDrawingMode = e.target.checked;
+            canvas.forEachObject(function(obj) { obj.selectable = !e.target.checked; });
+        };
+        
+        if(canvas.freeDrawingBrush) {
+            canvas.freeDrawingBrush.width = 3;
+            canvas.freeDrawingBrush.color = '#000000';
+        }
+    }
+    
+    function clearCanvas() {
+        if(canvas) canvas.clear();
+        if(canvas.freeDrawingBrush) {
+             canvas.freeDrawingBrush.color = document.getElementById('colorPicker').value || '#000000';
+             canvas.freeDrawingBrush.width = parseInt(document.getElementById('brushSize').value, 10) || 3;
+        }
+    }
+
+    function toggleSmartDrawing() {
+        pathSimplifierEnabled = !pathSimplifierEnabled;
+        var btn = document.getElementById('smartDrawingBtn');
+        if (pathSimplifierEnabled) {
+            btn.innerHTML = '<i class="fas fa-lightbulb"></i> স্মার্ট মোড: অন';
+            btn.style.background = '#4caf50';
+            canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
+        } else {
+            btn.innerHTML = '<i class="fas fa-lightbulb"></i> স্মার্ট মোড: অফ';
+            btn.style.background = '#ff9800';
+            canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
+        }
+        canvas.freeDrawingBrush.color = document.getElementById('colorPicker').value || '#000000';
+        canvas.freeDrawingBrush.width = parseInt(document.getElementById('brushSize').value, 10) || 3;
+    }
+    
+    function addShape(type) {
+        if (!canvas) return;
+        var shape;
+        var options = {
+            fill: 'rgba(0,0,0,0)',
+            stroke: document.getElementById('colorPicker').value || '#000000',
+            strokeWidth: parseInt(document.getElementById('brushSize').value, 10) || 3,
+            left: canvas.width / 2 - 50,
+            top: canvas.height / 2 - 50,
+            selectable: true 
+        };
+
+        if (type === 'circle') {
+            shape = new fabric.Circle(Object.assign(options, { radius: 50 }));
+        } else if (type === 'triangle') {
+            shape = new fabric.Triangle(Object.assign(options, { width: 100, height: 100 }));
+        }
+        
+        if (shape) {
+            canvas.add(shape).setActiveObject(shape);
+            canvas.isDrawingMode = false;
+            document.getElementById('drawingMode').checked = false;
+        }
+    }
+
+    function addCircle() { addShape('circle'); }
+    function addTriangle() { addShape('triangle'); }
+    
+    function addGeometricText() {
+        var textValue = document.getElementById('geometricText').value;
+        if (!textValue || !canvas) return;
+
+        var textObj = new fabric.Text(textValue, {
+            left: canvas.width / 2,
+            top: canvas.height / 2,
+            fontSize: 20,
+            fill: document.getElementById('colorPicker').value || '#000000',
+            fontFamily: 'Baloo Da 2' 
+        });
+        canvas.add(textObj).setActiveObject(textObj);
+        canvas.isDrawingMode = false;
+        document.getElementById('geometricText').value = '';
+    }
+    
+    function addAngleText() {
+        var angleValue = document.getElementById('angleInput').value;
+        if (!angleValue || !canvas) return;
+
+        var textObj = new fabric.Text(angleValue + '°', {
+            left: canvas.width / 2 + 10,
+            top: canvas.height / 2 - 10,
+            fontSize: 16,
+            fill: document.getElementById('colorPicker').value || '#000000',
+            fontFamily: 'Baloo Da 2' 
+        });
+        canvas.add(textObj).setActiveObject(textObj);
+        canvas.isDrawingMode = false;
+        document.getElementById('angleInput').value = '';
+    }
+
+    function saveDiagram() { 
+        if (!canvas) return;
+
+        var dataURL = canvas.toDataURL({
+            format: 'png',
+            multiplier: 2
+        });
+        
+        var container = document.querySelector('.question-container[data-q-index="' + currentQuestionIndexForDrawing + '"]');
+        
+        if (container) {
+            var imgURLInput = container.querySelector('.qImageURL');
+            var imgPreviewDiv = container.querySelector('.image-preview');
+
+            if(imgURLInput) imgURLInput.value = dataURL; 
+            
+            if(imgPreviewDiv) imgPreviewDiv.innerHTML = 
+                '<img src="' + dataURL + '" alt="Question Diagram" style="max-width: 100%; border: 1px solid #ddd; margin-top: 5px;">' +
+                '<button type="button" class="utility-btn remove-img-btn" onclick="removeQuestionImage(this)" style="background: var(--danger-color) !important; width: 100px; margin-top: 5px;"><i class="fas fa-trash-alt"></i> মুছুন</button>';
+
+            alert("চিত্র সফলভাবে সেভ ও প্রশ্নের সাথে যুক্ত হয়েছে!");
+            closeDiagramModal();
+        } 
+    }
+    
+    function removeQuestionImage(buttonElement) { 
+        var container = buttonElement.closest('.question-container');
+        if (container) {
+            var imgURLInput = container.querySelector('.qImageURL');
+            var imgPreviewDiv = container.querySelector('.image-preview');
+            
+            if(imgURLInput) imgURLInput.value = ''; 
+            if(imgPreviewDiv) imgPreviewDiv.innerHTML = ''; 
+            alert("চিত্র সফলভাবে মুছে ফেলা হয়েছে!");
+        }
+    }
+    
+    // --- প্রশ্ন তালিকা ফাংশনস (অপরিবর্তিত) ---
+    function openQuestionListModal() {
+        var modal = document.getElementById('questionListModal');
+        var list = document.getElementById('questionListContent');
+        if (!modal || !list) return;
+
+        list.innerHTML = ''; 
+        
+        document.querySelectorAll('.question-container').forEach(function(cont, index) {
+            var qIndex = index + 1;
+            var qTextarea = cont.querySelector('.qText');
+            
+            var listItem = document.createElement('li');
+            listItem.style.marginBottom = '8px';
+            
+            var questionSnippet = qTextarea.value.trim().replace(/(\r\n|\n|\r)/gm, " ").substring(0, 30);
+            if(questionSnippet.length === 30) questionSnippet += '...';
+            
+            listItem.innerHTML = 
+                '<button type="button" class="utility-btn" onclick="scrollToQuestion(' + qIndex + ')" style="background: var(--primary-color); width: 100%; text-align: left; padding: 8px 10px;">' +
+                    '<i class="fas fa-edit"></i> প্রশ্ন ' + qIndex + ': ' + (questionSnippet || 'শিরোনাম নেই...') + 
+                '</button>';
+            list.appendChild(listItem);
+        });
+
+        modal.style.display = 'block';
+    }
+
+    function closeQuestionListModal() {
+        document.getElementById('questionListModal').style.display = 'none';
+    }
+
+    function scrollToQuestion(qIndex) {
+        closeQuestionListModal();
+        var container = document.querySelector('.question-container[data-q-index="' + qIndex + '"]');
+        if (container) {
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            container.style.transition = 'box-shadow 0.3s ease-out';
+            container.style.boxShadow = '0 0 20px 5px var(--secondary-color)';
+            setTimeout(function() {
+                container.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+            }, 1000);
+        }
+    }
+
+
+    /**
+     * প্রিন্ট (PDF সেভ) করার ফাংশন - চূড়ান্ত বোর্ড স্টাইল বিন্যাস (একক কলাম ফিক্স সহ)
+     */
+    function printDocument() {
+        var questionsData = [];
+        document.querySelectorAll('.question-container').forEach(function(cont, index) {
+            var qIndex = index + 1;
+            var imgURLInput = cont.querySelector('.qImageURL');
+            var qImageURL = imgURLInput ? imgURLInput.value.trim() : '';
+            
+            var inputId = "q_text_" + qIndex;
+            previewQuestion(inputId); 
+            
+            var mathPreviewDiv = cont.querySelector('.math-preview-output');
+            
+            var qPreviewHTML = mathPreviewDiv ? mathPreviewDiv.innerHTML : (cont.querySelector('.qText') ? cont.querySelector('.qText').value : "প্রশ্ন " + qIndex);
+            
+            var mcqOptions = [];
+            var optionsContainer = cont.querySelector("#mcq_options_" + qIndex);
+            if (optionsContainer) {
+                 optionsContainer.querySelectorAll('.mcq-option').forEach(function(optionDiv) {
+                    var label = optionDiv.getAttribute('data-option-label');
+                    var textInput = optionDiv.querySelector('.mcq-text');
+                    var optionText = textInput ? textInput.value : ''; 
+                    mcqOptions.push({ label: label, text: optionText });
+                });
+            }
+
+            questionsData.push({ qIndex: qIndex, qImageURL: qImageURL, qPreviewHTML: qPreviewHTML, mcqOptions: mcqOptions });
+        });
+        
+        var printContentHTML = '';
+        
+        questionsData.forEach(function(q) {
+            var imageHTML = q.qImageURL 
+                ? '<div class="question-image-container"><img src="' + q.qImageURL + '" alt="Question Diagram"></div>' 
+                : '';
+            
+            var mcqPrintHTML = '';
+            if (q.mcqOptions.length > 0) {
+                mcqPrintHTML = '<div class="mcq-print-options">';
+                q.mcqOptions.forEach(function(opt) {
+                    var optionText = opt.text.trim() || ' '; 
+                    
+                    mcqPrintHTML += 
+                        '<div class="mcq-option-print">' + 
+                            '<span class="mcq-circle-print">' + opt.label + '</span>' + 
+                            '<span class="mcq-text-print">' + optionText + '</span>' + 
+                        '</div>';
+                });
+                mcqPrintHTML += '</div>';
+            }
+
+            var cleanQuestionText = q.qPreviewHTML.replace(/<div class="preview-mcq-options".*?<\/div>/s, '');
+            
+            var fullQuestionHTML = 
+                '<div class="question-container-print">' +
+                    '<div class="question-text-wrapper">' +
+                        '<span class="question-number">' + q.qIndex + '.</span>' + 
+                        '<div class="question-text">' + cleanQuestionText + '</div>' + 
+                    '</div>' +
+                    imageHTML +
+                    mcqPrintHTML + 
+                '</div>';
+            printContentHTML += fullQuestionHTML;
+        });
+
+        // মেটাডেটা সংগ্রহ
+        var examTitle = document.getElementById('examTitle').value;
+        var examSubject = document.getElementById('examSubject').value;
+        var examClass = document.getElementById('examClass').value;
+        var examTime = document.getElementById('examTime').value;
+
+        // প্রিন্ট হেডার
+        var headerHTML = 
+            '<div class="print-header-section">' + 
+                '<div class="print-header" style="text-align: center;">' +
+                    '<h1 style="margin: 0; color: #0d47a1; font-size: 20pt; font-weight: 800;">' + TEACHER_INFO.title + '</h1>' +
+                    '<p style="margin: 5px 0; font-size: 11pt;">' + TEACHER_INFO.teacher + '</p>' +
+                    '<h2 style="margin: 10px 0; border: 2px solid #000; padding: 5px; font-size: 16pt;">' + (examTitle || 'প্রশ্নপত্র') + '</h2>' +
+                    '<div class="header-meta">' +
+                        '<span style="text-align: left;">' + (examSubject ? 'বিষয়: ' + examSubject : '') + '</span>' +
+                        '<span style="text-align: center;">' + (examClass ? 'শ্রেণী: ' + examClass : '') + '</span>' +
+                        '<span style="text-align: right;">' + (examTime ? 'সময়: ' + examTime : '') + '</span>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="examinee-info">' +
+                    'পরীক্ষার্থীর নাম: ................................................................................ রোল নং: ...........................................' +
+                '</div>' +
+            '</div>';
+
+        var printWindow = window.open('', '_blank');
+        if (!printWindow) {
+            alert("পপ-আপ উইন্ডো ব্লক করা হয়েছে। অনুগ্রহ করে ব্রাউজারের সেটিংস চেক করে পপ-আপ আনব্লক করুন।");
+            return;
+        }
+        
+        var styleContent = '';
+        try {
+            var fullStyleContent = document.querySelector('style').innerHTML;
+            styleContent = fullStyleContent.replace(/body\s*{[^}]*}/, '');
+        } catch (e) {
+            console.error("CSS content not found or error:", e);
+        }
+
+        // চূড়ান্ত HTML তৈরি
+        var fullPrintHTML = 
+            '<html><head>' +
+            '<title>' + (examTitle || 'প্রশ্নপত্র') + ' - প্রশ্নপত্র</title>' +
+            '<style>' +
+                'body { font-family: \'Baloo Da 2\', sans-serif; margin: 0; padding: 0; color: #000; }' +
+                styleContent + 
+                '.print-button-container { text-align: center; margin-bottom: 20px; }' +
+                '.print-button { padding: 10px 20px; font-size: 18px; background: #00c853; color: white; border: none; border-radius: 5px; cursor: pointer; }' +
+                '@media print {' +
+                    '.print-button-container, .print-button, #questionListModal, #addQuestionBtn { display: none !important; }' +
+                    '.print-container { ' +
+                        'columns: 1 !important; ' +
+                        '-webkit-columns: 1 !important;' +
+                        '-moz-columns: 1 !important;' +
+                        'column-gap: normal !important;' +
+                        'column-rule: none !important;' +
+                    '}' +
+                    '.print-header-section { ' +
+                        '-webkit-column-span: all; ' +
+                        'column-span: all; ' +
+                        'width: 100%; ' +
+                    '}' +
+                    '.question-container-print { ' + 
+                        'page-break-inside: avoid !important;' +
+                        '-webkit-column-break-inside: avoid !important;' +
+                        'break-inside: avoid-column !important;' +
+                    '}' +
+                    '.mcq-print-options { ' +
+                        'columns: 2 !important; ' +
+                        '-webkit-columns: 2 !important; ' +
+                        '-moz-columns: 2 !important;' +
+                        'column-gap: 20px !important;' +
+                        'padding-left: 30px !important;' +
+                    '}' +
+                    'mjx-container { display: inline-block !important; }' +
+                    '.header-meta { display: flex !important; }' +
+                    '.header-meta span { flex-basis: 33% !important; }' +
+                    '@page { size: A4; margin: 10mm; }' +
+                '}' +
+            '</style>' +
+            '<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></' + 'script>' +
+            '<script>' +
+                'MathJax = { tex: { inlineMath: [[\'$\', \'$\'], [\'\\\\(\', \'\\\\)\']], displayMath: [[\'$$\', \'$$\'], [\'\\\\\\[\', \'\\\\\\]\']] }, chtml: { scale: 1.05 } };' +
+                'window.onload = function() {' +
+                    'if (window.MathJax) {' +
+                        'MathJax.typesetPromise().then(function() {' +
+                            // MathJax রেন্ডারিং এর পর সামান্য অপেক্ষা 
+                            'setTimeout(function() { window.print(); }, 800);' +
+                        '}).catch(function(err) {' +
+                            'console.error("MathJax রেন্ডারিং ব্যর্থ:", err);' +
+                            'setTimeout(function() { window.print(); }, 800);' +
+                        '});' +
+                    '} else {' +
+                        'setTimeout(function() { window.print(); }, 800);' +
+                    '}' +
+                '};' +
+            '</' + 'script>' +
+            '</head><body>' +
+            '<div class="print-container">' +
+            '<div class="print-button-container">' +
+                '<button class="print-button" onclick="window.print()"><i class="fas fa-print"></i> প্রিন্ট / PDF সেভ করুন</button>' +
+                '<p style="font-size: 12px; color: #f44336;">যদি স্বয়ংক্রিয়ভাবে প্রিন্ট না হয়, তাহলে ম্যানুয়ালি এই বাটনে ক্লিক করুন।</p>' +
+            '</div>' +
+            headerHTML +
+            printContentHTML +
+            '</div>' +
+            '</body></html>';
+        
+        printWindow.document.write(fullPrintHTML);
+        printWindow.document.close();
+    }
+</script>
+</head>
+<body>
+
+<div id="splash-screen">
+    <div class="splash-logo">MS EDUCATION TEACHING SENTER</div>
+    <div class="splash-subtitle">প্রশ্নপত্র প্রস্তুতকারক</div>
+</div>
+
+<div id="app" class="hidden">
+    <h1 id="appTitle" style="text-align: center; color: var(--primary-color); font-size: 30px; font-weight: 800; margin-bottom: 5px;"></h1>
+    <p id="teacherDisplay" style="text-align: center; font-size: 18px; color: var(--danger-color); font-weight: 700; margin-top: 0;"></p>
+    
+    <div id="controls">
+        <h2><i class="fas fa-file-alt"></i> প্রশ্নপত্রের তথ্য</h2>
+        
+        <div class="save-load-group">
+            <button onclick="saveQuestionPaper()" style="background: #009688;">
+                <i class="fas fa-save"></i> প্রশ্নপত্র সেভ করুন (অফলাইন)
+            </button>
+            <button onclick="loadQuestionPaper()" style="background: #e65100;">
+                <i class="fas fa-redo-alt"></i> সেভ করা প্রশ্ন লোড করুন
+            </button>
+            <button onclick="openQuestionListModal()" style="background: #673ab7;">
+                <i class="fas fa-list-ol"></i> প্রশ্ন তালিকা/এডিট
+            </button>
+        </div>
+
+        <div class="control-row">
+            <div>
+                <label for="examTitle">পরীক্ষার শিরোনাম (আবশ্যিক):</label>
+                <input type="text" id="examTitle" placeholder="যেমন: অর্ধবার্ষিক পরীক্ষা, মডেল টেস্ট">
+            </div>
+            <div>
+                <label for="examSubject">বিষয়:</label>
+                <input type="text" id="examSubject" placeholder="যেমন: উচ্চতর গণিত, পদার্থ বিজ্ঞান">
+            </div>
+        </div>
+        <div class="control-row">
+            <div>
+                <label for="examClass">শ্রেণী:</label>
+                <input type="text" id="examClass" placeholder="যেমন: দশম শ্রেণী, আলিম প্রথম বর্ষ">
+            </div>
+            <div>
+                <label for="examTime">সময়:</label>
+                <input type="text" id="examTime" placeholder="যেমন: ২ ঘণ্টা, ৪৫ মিনিট">
+            </div>
+        </div>
+
+        <p style="text-align: center; font-weight: 700; color: var(--primary-color); font-size: 15px;"><i class="fas fa-magic"></i> বীজগণিত, ত্রিকোণমিতি বা ফাংশন লিখতে $ (A+B)^2 $ বা $$ \int x^2 dx $$ ব্যবহার করুন।</p>
+        <hr>
+
+        <h2 style="border-bottom: none; padding-bottom: 0;"><i class="fas fa-pencil-alt"></i> প্রশ্নাবলী</h2>
+    </div>
+
+    <div id="questionForms">
+        </div>
+    
+    <button id="addQuestionBtn" onclick="addQuestion()" style="background: var(--success-color);"><i class="fas fa-plus-circle"></i> আরও প্রশ্ন যোগ করুন</button>
+    
+    <button id="printBtn" onclick="printDocument()" style="background: var(--primary-color); margin-top: 20px;">
+        <i class="fas fa-print"></i> প্রশ্নপত্র PDF/প্রিন্ট করুন
+    </button>
+</div>
+
+<div id="diagramModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeDiagramModal()"><i class="fas fa-times"></i></span>
+        <h3><i class="fas fa-pencil-ruler"></i> জ্যামিতিক চিত্র তৈরির প্যানেল</h3>
+        
+        <div class="canvas-controls">
+             <div class="control-group-row">
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <label for="colorPicker">রঙ:</label>
+                    <input type="color" id="colorPicker" value="#000000">
+                </div>
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <label for="brushSize">সাইজ:</label>
+                    <input type="range" id="brushSize" min="1" max="15" value="3">
+                </div>
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <label for="drawingMode">ড্রয়িং মোড:</label>
+                    <input type="checkbox" id="drawingMode" checked style="width: auto; height: auto;">
+                </div>
+                <button class="utility-btn" onclick="clearCanvas()" style="background: var(--danger-color) !important;"><i class="fas fa-trash-alt"></i> ক্লিয়ার</button>
+            </div>
+        </div>
+        <button id="smartDrawingBtn" onclick="toggleSmartDrawing()" style="background: #ff9800 !important; color: white !important;">
+            <i class="fas fa-lightbulb"></i> স্মার্ট মোড: অফ 
+        </button>
+
+        <hr style="margin: 10px 0; border-top: 1px dashed #ccc;">
+        
+        <div class="control-group-row">
+            <button class="utility-btn" onclick="addCircle()" style="background: #00bcd4 !important;"><i class="fas fa-circle"></i> বৃত্ত</button>
+            <button class="utility-btn" onclick="addTriangle()" style="background: #ffc107 !important;"><i class="fas fa-play"></i> ত্রিভুজ</button>
+        </div>
+
+        <div class="text-input-group" style="margin-top: 10px;">
+            <input type="text" id="geometricText" placeholder="টেক্সট (যেমন A, B, C) লিখুন">
+            <button class="utility-btn" onclick="addGeometricText()" style="background: #3f51b5 !important;"><i class="fas fa-font"></i> যোগ</button>
+        </div>
+        <div class="text-input-group">
+            <input type="text" id="angleInput" placeholder="কোণ (যেমন 30, 90) লিখুন">
+            <button class="utility-btn" onclick="addAngleText()" style="background: #8bc34a !important;"><i class="fas fa-angle-left"></i> যোগ (কোণ)</button>
+        </div>
+        <hr style="margin: 10px 0; border-top: 1px dashed #ccc;">
+
+        <div id="canvas-container">
+            <canvas id="diagramCanvas"></canvas>
+        </div>
+        
+        <button id="saveDiagramBtn" onclick="saveDiagram()" style="background: #5e35b1; color: white;">
+            <i class="fas fa-save"></i> চিত্র সেভ ও বন্ধ করুন
+        </button>
+    </div>
+</div>
+
+<div id="questionListModal" class="modal">
+    <div class="modal-content" style="max-width: 400px;">
+        <span class="close" onclick="closeQuestionListModal()"><i class="fas fa-times"></i></span>
+        <h3><i class="fas fa-list-ol"></i> প্রশ্ন তালিকা</h3>
+        <p style="text-align: center; font-size: 14px; color: #757575;">এডিট করতে প্রশ্ন নম্বরে ক্লিক করুন।</p>
+        <ul id="questionListContent" style="list-style: none; padding: 0;">
+            </ul>
+    </div>
+</div>
+
+</body>
+</html>
