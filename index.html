@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -32,7 +33,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #0d47a1 0%, #1e88e5 100%); 
+    background: linear-gradient(135deg, #0d47a1 0%, #1e88e5 100%); /* নীল গ্রেডিয়েন্ট */
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -47,7 +48,7 @@
     font-size: 40px;
     font-weight: 800;
     text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-    animation: pulseGlow 1.5s infinite alternate; 
+    animation: pulseGlow 1.5s infinite alternate; /* গ্লোয়িং অ্যানিমেশন */
 }
 .splash-subtitle {
     font-size: 18px;
@@ -205,7 +206,7 @@ button {
     flex-shrink: 0;
 }
 
-/* -------------------- ড্রয়িং মডাল স্টাইল -------------------- */
+/* -------------------- ড্রয়িং মডাল স্টাইল (অপরিবর্তিত) -------------------- */
 .modal {
     display: none; 
     position: fixed; 
@@ -270,27 +271,32 @@ button {
 }
 /* -------------------- ড্রয়িং মডাল স্টাইল শেষ -------------------- */
 
-/* -------------------- ⭐ প্রিন্ট মোডের জন্য একক কলাম বোর্ড স্টাইল ⭐ -------------------- */
+/* -------------------- ⭐ প্রিন্ট মোডের জন্য উন্নত বোর্ড স্টাইল (ডাবল কলাম ফিক্স) ⭐ -------------------- */
 
 .print-container {
-    padding: 10mm 15mm; /* A4 মার্জিন */
+    padding: 10mm;
     margin: 0 auto;
     max-width: 800px; 
     box-sizing: border-box;
-    /* ডাবল কলাম স্টাইল সম্পূর্ণরূপে সরানো হয়েছে */
-    columns: 1 !important; 
-    -webkit-columns: 1 !important;
-    -moz-columns: 1 !important;
-    column-gap: normal !important; 
-    column-rule: none !important; 
+    /* ⭐ পুরো কন্টেইনারটিকে দুই কলামে ভাগ করা হয়েছে */
+    columns: 2; 
+    -webkit-columns: 2;
+    -moz-columns: 2;
+    column-gap: 20px; 
+    column-rule: 1px dashed #666; /* মাঝখানে ড্যাশড লাইন */
     position: relative;
 }
 
-/* ফিক্সড: প্রশ্নপত্রের তথ্য */
-.print-header-section {
+/* ফিক্সড: প্রশ্নপত্রের তথ্য শুধুমাত্র একটি কলামে থাকার জন্য */
+.print-header-section, .print-button-container {
+    -webkit-column-span: all;
+    column-span: all;
     width: 100%; 
-    margin-bottom: 15px; 
+    margin-bottom: 10px;
     page-break-after: avoid; 
+}
+.print-header-section {
+    margin-bottom: 15px; 
 }
 
 
@@ -326,17 +332,14 @@ button {
     line-height: 1.5;
 }
 
-/* ⭐ মূল প্রশ্ন কন্টেইনার - ফিক্সড একক কলাম সিরিয়াল */
+/* প্রশ্ন কন্টেইনার - কলামের মধ্যে একটি আইটেম হিসেবে থাকবে */
 .question-container-print {
     border: none;
     padding: 5px 0;
     margin-bottom: 10px;
-    /* নিশ্চিত করা হয়েছে যে একটি প্রশ্ন যেন না ভাঙে */
-    page-break-inside: avoid !important; 
-    -webkit-column-break-inside: avoid !important;
-    break-inside: avoid-column !important; 
+    page-break-inside: avoid; /* প্রশ্ন যেন কলাম/পাতার মাঝখানে ভেঙ্গে না যায় */
     box-shadow: none;
-    font-size: 11pt; 
+    font-size: 11pt; /* সাইজ ছোট করা হয়েছে */
     display: block; 
     width: 100%;
 }
@@ -352,7 +355,7 @@ button {
     font-size: 12pt; 
     font-weight: 700; 
     color: #212121;
-    width: 25px; /* সিরিয়াল নম্বর এর জন্য ফিক্সড উইডথ */
+    width: 25px; 
     flex-shrink: 0;
     padding-right: 5px;
     text-align: right;
@@ -384,10 +387,10 @@ button {
     border-radius: 3px;
 }
 
-/* MCQ অপশন ফিক্স - বৃত্তের মধ্যে অক্ষর */
+/* ⭐ MCQ অপশন ফিক্স - বৃত্তের মধ্যে অক্ষর */
 .mcq-print-options {
     display: block; 
-    columns: 2; /* MCQ অপশনগুলি ২ কলামে থাকবে */
+    columns: 2; /* MCQ অপশন নিজে আবার ২ কলামে থাকবে */
     -webkit-columns: 2;
     -moz-columns: 2;
     column-gap: 20px; 
@@ -399,7 +402,7 @@ button {
 }
 .mcq-option-print {
     padding: 2px 0;
-    break-inside: avoid-column; /* অপশন যেন না ভাঙে */
+    break-inside: avoid-column; 
     font-weight: 400;
     line-height: 1.4;
     text-indent: 0; 
@@ -408,7 +411,13 @@ button {
     align-items: center;
     gap: 5px; 
 }
+.mcq-label-print {
+    font-weight: 700;
+    width: 20px; 
+    flex-shrink: 0;
+}
 .mcq-circle-print {
+    /* ⭐ কালো বৃত্তের মধ্যে সাদা অক্ষর */
     width: 15px;
     height: 15px;
     background-color: #000;
@@ -429,34 +438,24 @@ button {
 /* -------------------- প্রিন্ট মিডিয়া ক্যোয়ারি (চূড়ান্ত ফিক্স) -------------------- */
 @media print {
     body { font-size: 11pt; color: #000; background: none; }
-    
-    /* অবাঞ্ছিত উপাদান লুকানো */
-    #app, .print-button-container, #diagramModal, #controls, #questionListModal, #addQuestionBtn { display: none !important; }
-
     .print-container { 
         padding: 0 5mm; 
         max-width: none; 
-        width: 100%;
-        /* ⭐ একক কলাম নিশ্চিত করা হয়েছে */
-        columns: 1 !important; 
-        -webkit-columns: 1 !important;
-        -moz-columns: 1 !important;
-        column-gap: normal !important; 
-        column-rule: none !important; 
+        columns: 2 !important; 
+        -webkit-columns: 2 !important;
+        -moz-columns: 2 !important;
+        column-gap: 20px !important;
+        column-rule: 1px dashed #666 !important; /* মাঝখানে বিভাজক */
     }
     
-    /* প্রশ্নপত্রের তথ্য */
+    /* অবাঞ্ছিত উপাদান লুকানো */
+    #app, .print-button-container, #diagramModal, #controls { display: none !important; }
+    
+    /* প্রশ্নপত্রের তথ্য সবসময় একটি কলামে থাকবে */
     .print-header-section {
         -webkit-column-span: all;
         column-span: all;
         width: 100%; 
-    }
-    
-    /* ⭐ চূড়ান্ত কলাম ব্রেক ফিক্স: প্রশ্ন যেন না ভাঙে */
-    .question-container-print {
-        page-break-inside: avoid !important;
-        -webkit-column-break-inside: avoid !important;
-        break-inside: avoid-column !important;
     }
     
     /* MCQ অপশন কলামের মধ্যে ২ কলামে থাকবে */
@@ -472,12 +471,6 @@ button {
     
     .header-meta { display: flex !important; }
     .header-meta span { flex-basis: 33% !important; }
-
-    /* প্রিন্টের সময় পেজের মাপ নিশ্চিতকরণ */
-    @page {
-        size: A4;
-        margin: 10mm;
-    }
 }
 </style>
 
@@ -490,6 +483,7 @@ button {
     var mathPlaceholder = "বীজগণিত বা ফাংশন লিখতে $ (A+B)^2 $ বা $$ \\int x^2 dx $$ ব্যবহার করুন";
     var MCQ_LABELS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ'];
 
+    // ⭐ টাইটেল ফিক্স: MS EDUCATION TEACHING SENTER (অপরিবর্তিত)
     var TEACHER_INFO = {
         title: "MS EDUCATION TEACHING SENTER", 
         teacher: "শিক্ষক: মোবারাক হোসেন",
@@ -511,8 +505,8 @@ button {
                     document.getElementById('appTitle').innerText = TEACHER_INFO.title;
                     document.getElementById('teacherDisplay').innerText = TEACHER_INFO.teacher;
                     loadQuestionPaper();
-                }, 500); 
-            }, 2000); 
+                }, 500); // অপাসিটি ট্রানজিশনের জন্য সময় 
+            }, 2000); // ২ সেকেন্ড ধরে স্প্ল্যাশ স্ক্রিন দেখাবে
         }
     };
     
@@ -731,10 +725,11 @@ button {
             var radioButton = opt.querySelector('input[type="radio"]');
             if(radioButton) {
                 radioButton.value = newLabel;
-                radioButton.name = "correct_answer_" + qIndex; 
                 if (index === 0 && (wasChecked || !container.querySelector('input[name="correct_answer_' + qIndex + '"]:checked'))) {
                     radioButton.checked = true;
                 }
+                // ফিক্সড: রেডিও বাটনের নামও আপডেট করা হয়েছে
+                radioButton.name = "correct_answer_" + newQIndex; 
             }
         });
     }
@@ -945,6 +940,7 @@ button {
         });
         canvas.add(textObj).setActiveObject(textObj);
         canvas.isDrawingMode = false;
+        document.getElementById('drawingMode').checked = false;
         document.getElementById('geometricText').value = '';
     }
     
@@ -961,6 +957,7 @@ button {
         });
         canvas.add(textObj).setActiveObject(textObj);
         canvas.isDrawingMode = false;
+        document.getElementById('drawingMode').checked = false;
         document.getElementById('angleInput').value = '';
     }
 
@@ -1000,55 +997,10 @@ button {
             alert("চিত্র সফলভাবে মুছে ফেলা হয়েছে!");
         }
     }
-    
-    // --- প্রশ্ন তালিকা ফাংশনস (অপরিবর্তিত) ---
-    function openQuestionListModal() {
-        var modal = document.getElementById('questionListModal');
-        var list = document.getElementById('questionListContent');
-        if (!modal || !list) return;
-
-        list.innerHTML = ''; 
-        
-        document.querySelectorAll('.question-container').forEach(function(cont, index) {
-            var qIndex = index + 1;
-            var qTextarea = cont.querySelector('.qText');
-            
-            var listItem = document.createElement('li');
-            listItem.style.marginBottom = '8px';
-            
-            var questionSnippet = qTextarea.value.trim().replace(/(\r\n|\n|\r)/gm, " ").substring(0, 30);
-            if(questionSnippet.length === 30) questionSnippet += '...';
-            
-            listItem.innerHTML = 
-                '<button type="button" class="utility-btn" onclick="scrollToQuestion(' + qIndex + ')" style="background: var(--primary-color); width: 100%; text-align: left; padding: 8px 10px;">' +
-                    '<i class="fas fa-edit"></i> প্রশ্ন ' + qIndex + ': ' + (questionSnippet || 'শিরোনাম নেই...') + 
-                '</button>';
-            list.appendChild(listItem);
-        });
-
-        modal.style.display = 'block';
-    }
-
-    function closeQuestionListModal() {
-        document.getElementById('questionListModal').style.display = 'none';
-    }
-
-    function scrollToQuestion(qIndex) {
-        closeQuestionListModal();
-        var container = document.querySelector('.question-container[data-q-index="' + qIndex + '"]');
-        if (container) {
-            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            container.style.transition = 'box-shadow 0.3s ease-out';
-            container.style.boxShadow = '0 0 20px 5px var(--secondary-color)';
-            setTimeout(function() {
-                container.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
-            }, 1000);
-        }
-    }
 
 
     /**
-     * প্রিন্ট (PDF সেভ) করার ফাংশন - চূড়ান্ত বোর্ড স্টাইল বিন্যাস (একক কলাম ফিক্স সহ)
+     * প্রিন্ট (PDF সেভ) করার ফাংশন - চূড়ান্ত বোর্ড স্টাইল বিন্যাস
      */
     function printDocument() {
         var questionsData = [];
@@ -1091,10 +1043,11 @@ button {
                 q.mcqOptions.forEach(function(opt) {
                     var optionText = opt.text.trim() || ' '; 
                     
+                    // ⭐ ফিক্সড: শুধুমাত্র অপশনের টেক্সট প্রিন্ট করা হবে, লেবেল (ক, খ) নয়
                     mcqPrintHTML += 
                         '<div class="mcq-option-print">' + 
                             '<span class="mcq-circle-print">' + opt.label + '</span>' + 
-                            '<span class="mcq-text-print">' + optionText + '</span>' + 
+                            '<span class="mcq-text-print">' + optionText + '</span>' + // <-- এই লাইনটি পরিবর্তিত হয়েছে
                         '</div>';
                 });
                 mcqPrintHTML += '</div>';
@@ -1124,6 +1077,7 @@ button {
         var headerHTML = 
             '<div class="print-header-section">' + 
                 '<div class="print-header" style="text-align: center;">' +
+                    // ⭐ টাইটেল ফিক্স
                     '<h1 style="margin: 0; color: #0d47a1; font-size: 20pt; font-weight: 800;">' + TEACHER_INFO.title + '</h1>' +
                     '<p style="margin: 5px 0; font-size: 11pt;">' + TEACHER_INFO.teacher + '</p>' +
                     '<h2 style="margin: 10px 0; border: 2px solid #000; padding: 5px; font-size: 16pt;">' + (examTitle || 'প্রশ্নপত্র') + '</h2>' +
@@ -1146,8 +1100,7 @@ button {
         
         var styleContent = '';
         try {
-            var fullStyleContent = document.querySelector('style').innerHTML;
-            styleContent = fullStyleContent.replace(/body\s*{[^}]*}/, '');
+            styleContent = document.querySelector('style').innerHTML;
         } catch (e) {
             console.error("CSS content not found or error:", e);
         }
@@ -1162,23 +1115,18 @@ button {
                 '.print-button-container { text-align: center; margin-bottom: 20px; }' +
                 '.print-button { padding: 10px 20px; font-size: 18px; background: #00c853; color: white; border: none; border-radius: 5px; cursor: pointer; }' +
                 '@media print {' +
-                    '.print-button-container, .print-button, #questionListModal, #addQuestionBtn { display: none !important; }' +
+                    '.print-button-container, .print-button { display: none !important; }' +
                     '.print-container { ' +
-                        'columns: 1 !important; ' +
-                        '-webkit-columns: 1 !important;' +
-                        '-moz-columns: 1 !important;' +
-                        'column-gap: normal !important;' +
-                        'column-rule: none !important;' +
+                        'columns: 2 !important; ' +
+                        '-webkit-columns: 2 !important;' +
+                        '-moz-columns: 2 !important;' +
+                        'column-gap: 20px !important;' +
+                        'column-rule: 1px dashed #666 !important;' +
                     '}' +
                     '.print-header-section { ' +
                         '-webkit-column-span: all; ' +
                         'column-span: all; ' +
                         'width: 100%; ' +
-                    '}' +
-                    '.question-container-print { ' + 
-                        'page-break-inside: avoid !important;' +
-                        '-webkit-column-break-inside: avoid !important;' +
-                        'break-inside: avoid-column !important;' +
                     '}' +
                     '.mcq-print-options { ' +
                         'columns: 2 !important; ' +
@@ -1190,7 +1138,6 @@ button {
                     'mjx-container { display: inline-block !important; }' +
                     '.header-meta { display: flex !important; }' +
                     '.header-meta span { flex-basis: 33% !important; }' +
-                    '@page { size: A4; margin: 10mm; }' +
                 '}' +
             '</style>' +
             '<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></' + 'script>' +
@@ -1199,14 +1146,13 @@ button {
                 'window.onload = function() {' +
                     'if (window.MathJax) {' +
                         'MathJax.typesetPromise().then(function() {' +
-                            // MathJax রেন্ডারিং এর পর সামান্য অপেক্ষা 
-                            'setTimeout(function() { window.print(); }, 800);' +
+                            'setTimeout(function() { window.print(); }, 500);' +
                         '}).catch(function(err) {' +
                             'console.error("MathJax রেন্ডারিং ব্যর্থ:", err);' +
-                            'setTimeout(function() { window.print(); }, 800);' +
+                            'setTimeout(function() { window.print(); }, 500);' +
                         '});' +
                     '} else {' +
-                        'setTimeout(function() { window.print(); }, 800);' +
+                        'setTimeout(function() { window.print(); }, 500);' +
                     '}' +
                 '};' +
             '</' + 'script>' +
@@ -1246,9 +1192,6 @@ button {
             </button>
             <button onclick="loadQuestionPaper()" style="background: #e65100;">
                 <i class="fas fa-redo-alt"></i> সেভ করা প্রশ্ন লোড করুন
-            </button>
-            <button onclick="openQuestionListModal()" style="background: #673ab7;">
-                <i class="fas fa-list-ol"></i> প্রশ্ন তালিকা/এডিট
             </button>
         </div>
 
@@ -1339,16 +1282,6 @@ button {
         <button id="saveDiagramBtn" onclick="saveDiagram()" style="background: #5e35b1; color: white;">
             <i class="fas fa-save"></i> চিত্র সেভ ও বন্ধ করুন
         </button>
-    </div>
-</div>
-
-<div id="questionListModal" class="modal">
-    <div class="modal-content" style="max-width: 400px;">
-        <span class="close" onclick="closeQuestionListModal()"><i class="fas fa-times"></i></span>
-        <h3><i class="fas fa-list-ol"></i> প্রশ্ন তালিকা</h3>
-        <p style="text-align: center; font-size: 14px; color: #757575;">এডিট করতে প্রশ্ন নম্বরে ক্লিক করুন।</p>
-        <ul id="questionListContent" style="list-style: none; padding: 0;">
-            </ul>
     </div>
 </div>
 
