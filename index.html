@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -729,7 +728,7 @@ button {
                     radioButton.checked = true;
                 }
                 // ফিক্সড: রেডিও বাটনের নামও আপডেট করা হয়েছে
-                radioButton.name = "correct_answer_" + newQIndex; 
+                radioButton.name = "correct_answer_" + qIndex; 
             }
         });
     }
@@ -998,9 +997,8 @@ button {
         }
     }
 
-
     /**
-     * প্রিন্ট (PDF সেভ) করার ফাংশন - চূড়ান্ত বোর্ড স্টাইল বিন্যাস
+     * প্রিন্ট (PDF সেভ) করার ফাংশন - MCQ অপশনে MathJax কাজ করার ফিক্স
      */
     function printDocument() {
         var questionsData = [];
@@ -1009,12 +1007,7 @@ button {
             var imgURLInput = cont.querySelector('.qImageURL');
             var qImageURL = imgURLInput ? imgURLInput.value.trim() : '';
             
-            var inputId = "q_text_" + qIndex;
-            previewQuestion(inputId); 
-            
-            var mathPreviewDiv = cont.querySelector('.math-preview-output');
-            
-            var qPreviewHTML = mathPreviewDiv ? mathPreviewDiv.innerHTML : (cont.querySelector('.qText') ? cont.querySelector('.qText').value : "প্রশ্ন " + qIndex);
+            var questionText = cont.querySelector('.qText') ? cont.querySelector('.qText').value : '';
             
             var mcqOptions = [];
             var optionsContainer = cont.querySelector("#mcq_options_" + qIndex);
@@ -1027,7 +1020,12 @@ button {
                 });
             }
 
-            questionsData.push({ qIndex: qIndex, qImageURL: qImageURL, qPreviewHTML: qPreviewHTML, mcqOptions: mcqOptions });
+            questionsData.push({ 
+                qIndex: qIndex, 
+                qImageURL: qImageURL, 
+                questionText: questionText, 
+                mcqOptions: mcqOptions 
+            });
         });
         
         var printContentHTML = '';
@@ -1043,23 +1041,20 @@ button {
                 q.mcqOptions.forEach(function(opt) {
                     var optionText = opt.text.trim() || ' '; 
                     
-                    // ⭐ ফিক্সড: শুধুমাত্র অপশনের টেক্সট প্রিন্ট করা হবে, লেবেল (ক, খ) নয়
                     mcqPrintHTML += 
                         '<div class="mcq-option-print">' + 
                             '<span class="mcq-circle-print">' + opt.label + '</span>' + 
-                            '<span class="mcq-text-print">' + optionText + '</span>' + // <-- এই লাইনটি পরিবর্তিত হয়েছে
+                            '<span class="mcq-text-print">' + optionText + '</span>' +
                         '</div>';
                 });
                 mcqPrintHTML += '</div>';
             }
-
-            var cleanQuestionText = q.qPreviewHTML.replace(/<div class="preview-mcq-options".*?<\/div>/s, '');
             
             var fullQuestionHTML = 
                 '<div class="question-container-print">' +
                     '<div class="question-text-wrapper">' +
                         '<span class="question-number">' + q.qIndex + '.</span>' + 
-                        '<div class="question-text">' + cleanQuestionText + '</div>' + 
+                        '<div class="question-text">' + q.questionText + '</div>' + 
                     '</div>' +
                     imageHTML +
                     mcqPrintHTML + 
@@ -1077,7 +1072,6 @@ button {
         var headerHTML = 
             '<div class="print-header-section">' + 
                 '<div class="print-header" style="text-align: center;">' +
-                    // ⭐ টাইটেল ফিক্স
                     '<h1 style="margin: 0; color: #0d47a1; font-size: 20pt; font-weight: 800;">' + TEACHER_INFO.title + '</h1>' +
                     '<p style="margin: 5px 0; font-size: 11pt;">' + TEACHER_INFO.teacher + '</p>' +
                     '<h2 style="margin: 10px 0; border: 2px solid #000; padding: 5px; font-size: 16pt;">' + (examTitle || 'প্রশ্নপত্র') + '</h2>' +
@@ -1097,6 +1091,9 @@ button {
             alert("পপ-আপ উইন্ডো ব্লক করা হয়েছে। অনুগ্রহ করে ব্রাউজারের সেটিংস চেক করে পপ-আপ আনব্লক করুন।");
             return;
         }
+
+        // MathJax সঠিকভাবে লোড করার জন্য নিশ্চিত করুন
+        var mathjaxScript = '<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"><\/script>';
         
         var styleContent = '';
         try {
@@ -1107,7 +1104,10 @@ button {
 
         // চূড়ান্ত HTML তৈরি
         var fullPrintHTML = 
-            '<html><head>' +
+            '<!DOCTYPE html>' +
+            '<html>' +
+            '<head>' +
+            '<meta charset="UTF-8">' +
             '<title>' + (examTitle || 'প্রশ্নপত্র') + ' - প্রশ্নপত্র</title>' +
             '<style>' +
                 'body { font-family: \'Baloo Da 2\', sans-serif; margin: 0; padding: 0; color: #000; }' +
@@ -1140,23 +1140,35 @@ button {
                     '.header-meta span { flex-basis: 33% !important; }' +
                 '}' +
             '</style>' +
-            '<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></' + 'script>' +
+            mathjaxScript +
             '<script>' +
-                'MathJax = { tex: { inlineMath: [[\'$\', \'$\'], [\'\\\\(\', \'\\\\)\']], displayMath: [[\'$$\', \'$$\'], [\'\\\\\\[\', \'\\\\\\]\']] }, chtml: { scale: 1.05 } };' +
-                'window.onload = function() {' +
-                    'if (window.MathJax) {' +
+                'window.MathJax = {' +
+                    'tex: {' +
+                        'inlineMath: [[\'$\', \'$\'], [\'\\\\(\', \'\\\\)\']],' +
+                        'displayMath: [[\'$$\', \'$$\'], [\'\\\\\\[\', \'\\\\\\]\']]' +
+                    '},' +
+                    'chtml: { scale: 1.05 }' +
+                '};' +
+                
+                'function waitForMathJax() {' +
+                    'if (typeof MathJax !== \'undefined\' && MathJax.typesetPromise) {' +
                         'MathJax.typesetPromise().then(function() {' +
-                            'setTimeout(function() { window.print(); }, 500);' +
+                            'setTimeout(function() { window.print(); }, 1000);' +
                         '}).catch(function(err) {' +
-                            'console.error("MathJax রেন্ডারিং ব্যর্থ:", err);' +
-                            'setTimeout(function() { window.print(); }, 500);' +
+                            'console.error("MathJax rendering failed:", err);' +
+                            'setTimeout(function() { window.print(); }, 1000);' +
                         '});' +
                     '} else {' +
-                        'setTimeout(function() { window.print(); }, 500);' +
+                        'setTimeout(waitForMathJax, 100);' +
                     '}' +
+                '}' +
+                
+                'window.onload = function() {' +
+                    'waitForMathJax();' +
                 '};' +
-            '</' + 'script>' +
-            '</head><body>' +
+            '<\/script>' +
+            '</head>' +
+            '<body>' +
             '<div class="print-container">' +
             '<div class="print-button-container">' +
                 '<button class="print-button" onclick="window.print()"><i class="fas fa-print"></i> প্রিন্ট / PDF সেভ করুন</button>' +
@@ -1165,7 +1177,8 @@ button {
             headerHTML +
             printContentHTML +
             '</div>' +
-            '</body></html>';
+            '</body>' +
+            '</html>';
         
         printWindow.document.write(fullPrintHTML);
         printWindow.document.close();
